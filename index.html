@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClubConnect - Discover Your Perfect Campus Club</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/lucide.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="nav-brand">
+                    <img class="logo" src="images/Remove background project.png" alt="">
+                    <h2>ClubConnect</h2>
+                </div>
+                <div class="nav-links">
+                    <button class="btn btn-primary"><a href="dashboard.html">Show Dashboard</a></button>
+                    <button class="btn btn-primary"><a href="registration.html">My Profile</a></button>
+                    <div class="profile-icon">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-background"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    Discover Your
+                    <span class="hero-highlight">Perfect Club</span>
+                </h1>
+                <p class="hero-description">
+                    Connect with like-minded students, join exciting projects, and unlock opportunities that match your
+                    passions and goals.
+                </p>
+            </div>
+
+            <!-- Dynamic Search Bar -->
+            <div class="search-container">
+                <div class="search-wrapper">
+                    <i data-lucide="search" class="search-icon"></i>
+                    <input
+                        type="text"
+                        placeholder="Search by interests, skills, or goals..."
+                        id="searchInput"
+                        class="search-input"
+                    />
+                    <button class="search-button">
+                        <i data-lucide="arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number coolor">150+</div>
+                    <div class="stat-label coolor">Active Clubs</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number coolor">5,000+</div>
+                    <div class="stat-label coolor">Connected Students</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number coolor">25+</div>
+                    <div class="stat-label coolor">Faculty Projects</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Clubs -->
+    <section class="featured-clubs">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    Trending <span class="text-secondary">Clubs</span>
+                </h2>
+                <p class="section-description">
+                    Discover the most popular and engaging clubs on campus right now
+                </p>
+            </div>
+
+            <div class="clubs-grid" id="clubsGrid">
+                <!-- Clubs will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Faculty Initiatives -->
+    <section  id="link-research" class="faculty-initiatives">
+        <div  class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    Faculty-Led <span class="text-secondary">Research</span>
+                </h2>
+                <p class="section-description">
+                    Join cutting-edge research projects and work directly with renowned faculty members
+                </p>
+            </div>
+
+            <div class="initiatives-grid" id="initiativesGrid">
+                <!-- Initiatives will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="cta-title">
+                    Ready to Find Your <span class="text-secondary">Club</span>?
+                </h2>
+                <p class="cta-description">
+                    Join thousands of students who have already discovered their perfect clubs and research opportunities.
+                </p>
+                <div class="cta-buttons">
+                    <button class="btn btn-primary learn">
+                        <i data-lucide="zap"></i>
+                        Get Started Free
+                    </button>
+                    <button class="btn btn-outline learn">
+                        <i data-lucide="target"></i>
+                        Learn More
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3 class="footer-title">ClubConnect</h3>
+                    <p class="footer-text">
+                        Connecting students with their perfect campus communities.
+                    </p>
+                </div>
+                <div class="footer-column">
+                    <h4 class="footer-heading">Platform</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Browse Clubs</a></li>
+                        <li><a href="#link-research">Research Projects</a></li>
+                        <li><a href="dashboard.html">DashBoard</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4 class="footer-heading">Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4 class="footer-heading">Connect</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Twitter</a></li>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">LinkedIn</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 ClubConnect. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

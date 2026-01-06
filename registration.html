@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Club Registration</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #ffffff;
+            color: #1a1a1a;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1024px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .header h1 {
+            /* increased text size for better visibility */
+            font-size: 2.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            /* changed to purple heading */
+            color: #8b5cf6;
+        }
+
+        .header p {
+            /* made muted text darker for better contrast */
+            color: #525252;
+            font-size: 1rem;
+        }
+
+        /* Progress Indicator */
+        .progress-container {
+            margin-bottom: 2rem;
+        }
+
+        .steps-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+            position: relative;
+        }
+
+        .step-circle {
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            border: 2px solid #a3a3a3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.5rem;
+            background: white;
+            transition: all 0.3s ease;
+            z-index: 2;
+        }
+
+        .step-circle.completed {
+            background: #8b5cf6;
+            border-color: #8b5cf6;
+            color: white;
+        }
+
+        .step-circle.current {
+            border-color: #8b5cf6;
+            color: #8b5cf6;
+            background: rgba(139, 92, 246, 0.1);
+        }
+
+        .step-title {
+            /* increased step title text size */
+            font-size: 1rem;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .step-title.current {
+            color: #8b5cf6;
+        }
+
+        .step-description {
+            /* increased step description text size */
+            font-size: 0.875rem;
+            /* made muted text darker */
+            color: #525252;
+            text-align: center;
+            margin-top: 0.25rem;
+        }
+
+        .step-connector {
+            position: absolute;
+            top: 1.5rem;
+            left: 50%;
+            right: -50%;
+            height: 2px;
+            background: #e5e5e5;
+            z-index: 1;
+        }
+
+        .step-connector.completed {
+            background: #8b5cf6;
+        }
+
+        .step:last-child .step-connector {
+            display: none;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 0.5rem;
+            background: #e5e5e5;
+            border-radius: 0.25rem;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #8b5cf6;
+            transition: width 0.3s ease;
+            border-radius: 0.25rem;
+        }
+
+        /* Card */
+        .card {
+            /* changed back to white background */
+            background: #ffffff;
+            border-radius: 0.5rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            margin-bottom: 1.5rem;
+            /* added subtle border */
+            border: 1px solid #f3f4f6;
+        }
+
+        .card-header {
+            padding: 1.5rem 1.5rem 0;
+            /* changed border color for white background */
+            border-bottom: 1px solid #e5e7eb;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-title {
+            /* increased card title text size and made text white */
+            font-size: 1.5rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            /* changed to purple heading */
+            color: #8b5cf6;
+        }
+
+        .card-description {
+            /* made text white and increased size */
+            /* changed to dark gray text */
+            color: #525252;
+            font-size: 1rem;
+        }
+
+        .card-content {
+            padding: 0 1.5rem 1.5rem;
+        }
+
+        /* Form Elements */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        .form-grid.two-cols {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .form-grid.three-cols {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .label {
+            /* increased label text size and made white */
+            font-size: 1rem;
+            font-weight: 500;
+            /* changed to dark gray text */
+            color: #1a1a1a;
+        }
+
+        .input, .select {
+            /* increased input text size */
+            padding: 0.75rem;
+            border: 1px solid #d4d4d8;
+            border-radius: 0.375rem;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+        }
+
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+        }
+
+        .checkbox-group.three-cols {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .checkbox {
+            width: 1rem;
+            height: 1rem;
+            /* purple accent color for selected checkboxes */
+            accent-color: #8b5cf6;
+        }
+
+        .checkbox-label {
+            /* increased checkbox label text size and made white */
+            font-size: 1rem;
+            cursor: pointer;
+            /* changed to dark gray text */
+            color: #1a1a1a;
+        }
+        .section-first
+        {
+             font-size: 1.25rem;
+            font-weight: 500;
+            color: #8b5cf6;
+            margin: 0px;
+
+        }
+
+        .section-title {
+            /* increased section title text size, made white, and added consistent spacing */
+            font-size: 1.25rem;
+            font-weight: 500;
+            margin-top: 2rem;
+            /* changed to purple heading */
+            color: #8b5cf6;
+        }
+
+        .section-description {
+            /* increased section description text size, made lighter white, and added consistent spacing */
+            font-size: 1rem;
+            /* changed to medium gray text */
+            color: #525252;
+            
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            font-size: 1rem;
+            border-radius: 0.25rem;
+            margin: 0.125rem;
+        }
+
+        .badge-secondary {
+            background: #f4f4f5;
+            color: #52525b;
+        }
+
+        .badge-outline {
+            background: transparent;
+            border: 1px solid #d4d4d8;
+            color: #52525b;
+        }
+
+        /* Review Section */
+        .review-section {
+            /* changed border color for white background */
+            border-top: 1px solid #e5e7eb;
+            padding-top: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .review-title {
+            /* increased review title text size and made white */
+            font-size: 1.375rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            /* changed to purple heading */
+            color: #8b5cf6;
+        }
+
+        .review-group {
+            margin-bottom: 1rem;
+        }
+
+        .review-group-title {
+            /* increased review group title text size and made lighter white */
+            font-size: 1rem;
+            font-weight: 500;
+            /* changed to medium gray text */
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+
+        .review-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.5rem;
+            /* increased review grid text size */
+            font-size: 1rem;
+        }
+
+        .review-item {
+            margin-bottom: 0.5rem;
+            /* made review item text white */
+            /* changed to dark gray text */
+            color: #1a1a1a;
+        }
+
+        .review-label {
+            font-weight: 500;
+            /* made review label text white */
+            /* changed to dark gray text */
+            color: #1a1a1a;
+        }
+
+        /* Navigation */
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn {
+            /* increased button text size and padding */
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.375rem;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #d4d4d8;
+            color: #52525b;
+        }
+
+        .btn-outline:hover:not(:disabled) {
+            background: #f4f4f5;
+        }
+
+        .btn-primary {
+            background: #8b5cf6;
+            color: white;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: #7c3aed;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .hidden {
+            display: none;
+        }
+        .btn-success{
+            background: #8b5cf6;
+            color:#ffffff;
+            border:2px solid none;
+            border-radius: 10px;
+            padding:10px;
+            height:50px;
+            font-weight: 150;
+        }
+        a{
+            color: #ffffff;
+            text-decoration: none;
+        }
+        /* Icons */
+        .icon {
+            /* increased icon size */
+            width: 1.5rem;
+            height: 1.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .form-grid.two-cols,
+            .form-grid.three-cols {
+                grid-template-columns: 1fr;
+            }
+
+            .checkbox-group.three-cols {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .step-description {
+                display: none;
+            }
+
+            .review-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Join Our Student Club</h1>
+            <p>Complete your registration in 4 simple steps</p>
+        </div>
+
+        <!-- Progress Indicator -->
+        <div class="progress-container">
+            <div class="steps-indicator">
+                <div class="step" data-step="1">
+                    <div class="step-circle" id="step-circle-1">
+                        <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                        </svg>
+                    </div>
+                    <div class="step-title" id="step-title-1">Basic Info</div>
+                    <div class="step-description">Personal and academic details</div>
+                    <div class="step-connector" id="connector-1"></div>
+                </div>
+                <div class="step" data-step="2">
+                    <div class="step-circle" id="step-circle-2">
+                        <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <div class="step-title" id="step-title-2">Skills & Interests</div>
+                    <div class="step-description">Your expertise and passions</div>
+                    <div class="step-connector" id="connector-2"></div>
+                </div>
+                <div class="step" data-step="3">
+                    <div class="step-circle" id="step-circle-3">
+                        <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 16.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                        </svg>
+                    </div>
+                    <div class="step-title" id="step-title-3">Academic Goals</div>
+                    <div class="step-description">Your academic aspirations</div>
+                    <div class="step-connector" id="connector-3"></div>
+                </div>
+                <div class="step" data-step="4">
+                    <div class="step-circle" id="step-circle-4">
+                        <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path>
+                        </svg>
+                    </div>
+                    <div class="step-title" id="step-title-4">Extras</div>
+                    <div class="step-description">Social profiles and review</div>
+                </div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+        </div>
+
+        <!-- Form Card -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title" id="card-title">
+                    <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                    </svg>
+                    Step 1: Basic Info
+                </div>
+                <div class="card-description" id="card-description">Personal and academic details</div>
+            </div>
+            <div class="card-content">
+                <!-- Step 1: Basic Info -->
+                <div id="step-1" class="step-content">
+                    <div class="form-grid two-cols">
+                        <div class="form-group">
+                            <label class="label" for="name">Full Name *</label>
+                            <input class="input" type="text" id="name" placeholder="Enter your full name">
+                        </div>
+                        <div class="form-group">
+                            <label class="label" for="email">Email Address *</label>
+                            <input class="input" type="email" id="email" placeholder="your.email@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label class="label" for="phone">Phone Number *</label>
+                            <input class="input" type="tel" id="phone" placeholder="+1 (555) 123-4567">
+                        </div>
+                        <div class="form-group">
+                            <label class="label" for="rollNo">Roll Number *</label>
+                            <input class="input" type="text" id="rollNo" placeholder="Enter your roll number">
+                        </div>
+                        <div class="form-group">
+                            <label class="label" for="department">Department *</label>
+                            <select class="select" id="department">
+                                <option value="">Select your department</option>
+                                <option value="computer-science">Computer Science</option>
+                                <option value="electrical">Electrical Engineering</option>
+                                <option value="mechanical">Mechanical Engineering</option>
+                                <option value="civil">Civil Engineering</option>
+                                <option value="business">Business Administration</option>
+                                <option value="mathematics">Mathematics</option>
+                                <option value="physics">Physics</option>
+                                <option value="chemistry">Chemistry</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="label" for="year">Academic Year *</label>
+                            <select class="select" id="year">
+                                <option value="">Select your year</option>
+                                <option value="1st">1st Year</option>
+                                <option value="2nd">2nd Year</option>
+                                <option value="3rd">3rd Year</option>
+                                <option value="4th">4th Year</option>
+                                <option value="graduate">Graduate</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Skills & Interests -->
+                <div id="step-2" class="step-content hidden">
+                    <div class="form-group">
+                        <div class="section-first">Skills *</div>
+                        <div class="section-description">Select all skills that apply to you</div>
+                        <div class="checkbox-group three-cols" id="skills-group">
+                            <!-- Skills will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="section-title">Interests *</div>
+                        <div class="section-description">What areas are you passionate about?</div>
+                        <div class="checkbox-group three-cols" id="interests-group">
+                            <!-- Interests will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="section-title" for="hoursPerWeek">Hours per Week *</label>
+                        <select class="select" id="hoursPerWeek">
+                            <option value="">How many hours can you commit per week?</option>
+                            <option value="1-3">1-3 hours</option>
+                            <option value="4-6">4-6 hours</option>
+                            <option value="7-10">7-10 hours</option>
+                            <option value="10+">10+ hours</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Step 3: Academic Goals -->
+                <div id="step-3" class="step-content hidden">
+                    <div class="form-group">
+                        <label class="label" for="cgpa">Current CGPA (Optional)</label>
+                        <input class="input" type="number" id="cgpa" placeholder="e.g., 3.75" step="0.01" min="0" max="10">
+                        <!-- updated helper text color for white background -->
+                        <small style="color: #6b7280; font-size: 0.875rem;">Leave blank if you prefer not to share (Max: 10.0)</small>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="section-title">Preferred Activities *</div>
+                        <div class="section-description">What club activities interest you most?</div>
+                        <div class="checkbox-group" id="activities-group">
+                            <!-- Activities will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4: Extras & Review -->
+                <div id="step-4" class="step-content hidden">
+                    <div class="form-grid two-cols">
+                        <div class="form-group">
+                            <label class="label" for="linkedin">LinkedIn Profile (Optional)</label>
+                            <input class="input" type="url" id="linkedin" placeholder="Eg - https://linkedin.com/in/yourprofile">
+                        </div>
+                        <div class="form-group">
+                            <label class="label" for="github">GitHub Profile (Optional)</label>
+                            <input class="input" type="url" id="github" placeholder="Eg - https://github.com/yourusername">
+                        </div>
+                    </div>
+
+                    <!-- Review Section -->
+                    <div class="review-section">
+                        <div class="review-title">Review Your Information</div>
+                        <div id="review-content">
+                            <!-- Review content will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Navigation -->
+        <div class="navigation">
+            <button class="btn btn-outline" id="prev-btn" onclick="prevStep()" disabled>Previous</button>
+            <button class="btn btn-primary" id="next-btn" onclick="nextStep()">Next Step</button>
+        </div>
+    </div>
+
+   <script>
+    let currentStep = 1;
+    const formData = {
+        name: '', email: '', phone: '', rollNo: '', department: '', year: '',
+        skills: [], interests: [], hoursPerWeek: '',
+        cgpa: '', preferredActivities: [],
+        linkedin: '', github: ''
+    };
+
+    const skillOptions = [
+        "Programming", "Web Development", "Mobile Development", "Data Science", "Machine Learning",
+        "UI/UX Design", "Graphic Design", "Digital Marketing", "Content Writing", "Public Speaking",
+        "Event Management", "Leadership", "Project Management", "Research", "Photography"
+    ];
+
+    const interestOptions = [
+        "Technology", "Entrepreneurship", "Innovation", "Sustainability", "Social Impact",
+        "Arts & Culture", "Sports", "Music", "Literature", "Science", "Politics", "Travel"
+    ];
+
+    const activityOptions = [
+        "Hackathons", "Workshops", "Seminars", "Competitions", "Networking Events",
+        "Community Service", "Research Projects", "Internship Programs", "Mentorship"
+    ];
+
+    const stepTitles = [
+        { title: "Basic Info", description: "Personal and academic details" },
+        { title: "Skills & Interests", description: "Your expertise and passions" },
+        { title: "Academic Goals", description: "Your academic aspirations" },
+        { title: "Extras", description: "Social profiles and review" }
+    ];
+
+    document.addEventListener('DOMContentLoaded', function() {
+        populateCheckboxGroups();
+        updateStepDisplay();
+        attachEventListeners();
+    });
+
+    function populateCheckboxGroups() {
+        // Skills
+        const skillsGroup = document.getElementById('skills-group');
+        skillOptions.forEach(skill => {
+            const div = document.createElement('div');
+            div.className = 'checkbox-item';
+            div.innerHTML = `
+                <input type="checkbox" class="checkbox" id="skill-${skill}" value="${skill}" onchange="updateArrayField('skills', '${skill}', this.checked)">
+                <label class="checkbox-label" for="skill-${skill}">${skill}</label>
+            `;
+            skillsGroup.appendChild(div);
+        });
+
+        // Interests
+        const interestsGroup = document.getElementById('interests-group');
+        interestOptions.forEach(interest => {
+            const div = document.createElement('div');
+            div.className = 'checkbox-item';
+            div.innerHTML = `
+                <input type="checkbox" class="checkbox" id="interest-${interest}" value="${interest}" onchange="updateArrayField('interests', '${interest}', this.checked)">
+                <label class="checkbox-label" for="interest-${interest}">${interest}</label>
+            `;
+            interestsGroup.appendChild(div);
+        });
+
+        // Activities
+        const activitiesGroup = document.getElementById('activities-group');
+        activityOptions.forEach(activity => {
+            const div = document.createElement('div');
+            div.className = 'checkbox-item';
+            div.innerHTML = `
+                <input type="checkbox" class="checkbox" id="activity-${activity}" value="${activity}" onchange="updateArrayField('preferredActivities', '${activity}', this.checked)">
+                <label class="checkbox-label" for="activity-${activity}">${activity}</label>
+            `;
+            activitiesGroup.appendChild(div);
+        });
+    }
+
+    function attachEventListeners() {
+        // Inputs
+        ['name', 'email', 'phone', 'rollNo', 'department', 'year', 'hoursPerWeek', 'cgpa', 'linkedin', 'github'].forEach(field => {
+            const element = document.getElementById(field);
+            if (element) {
+                element.addEventListener('input', (e) => {
+                    formData[field] = e.target.value;
+                    e.target.style.borderColor = '#d4d4d8';
+                });
+            }
+        });
+    }
+
+    function updateArrayField(fieldName, value, isChecked) {
+        if (isChecked) {
+            if (!formData[fieldName].includes(value)) {
+                formData[fieldName].push(value);
+            }
+        } else {
+            formData[fieldName] = formData[fieldName].filter(item => item !== value);
+        }
+    }
+
+    function updateStepDisplay() {
+        // Progress bar
+        document.getElementById('progress-fill').style.width = `${(currentStep / 4) * 100}%`;
+
+        // Step circles + titles
+        for (let i = 1; i <= 4; i++) {
+            const circle = document.getElementById(`step-circle-${i}`);
+            const title = document.getElementById(`step-title-${i}`);
+            const connector = document.getElementById(`connector-${i}`);
+
+            circle.className = 'step-circle';
+            title.className = 'step-title';
+
+            if (i < currentStep) {
+                circle.classList.add('completed');
+                if (connector) connector.classList.add('completed');
+                circle.innerHTML = `<svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>`;
+            } else if (i === currentStep) {
+                circle.classList.add('current');
+                title.classList.add('current');
+                circle.innerHTML = i;
+            } else {
+                circle.innerHTML = i;
+                if (connector) connector.classList.remove('completed');
+            }
+        }
+
+        // Titles
+        const stepInfo = stepTitles[currentStep - 1];
+        document.getElementById('card-title').innerHTML = `
+            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+            </svg>
+            Step ${currentStep}: ${stepInfo.title}
+        `;
+        document.getElementById('card-description').textContent = stepInfo.description;
+
+        // Step content show/hide
+        for (let i = 1; i <= 4; i++) {
+            const stepContent = document.getElementById(`step-${i}`);
+            if (i === currentStep) stepContent.classList.remove('hidden');
+            else stepContent.classList.add('hidden');
+        }
+
+        // Buttons
+        document.getElementById('prev-btn').disabled = currentStep === 1;
+        const nextBtn = document.getElementById('next-btn');
+        if (currentStep === 4) {
+            nextBtn.textContent = 'Complete Registration';
+            nextBtn.onclick = handleSubmit;
+        } else {
+            nextBtn.textContent = 'Next Step';
+            nextBtn.onclick = nextStep;
+        }
+
+        // Review on step 4
+        if (currentStep === 4) updateReviewContent();
+    }
+
+    function nextStep() {
+        if (!validateCurrentStep()) return;
+        if (currentStep < 4) {
+            currentStep++;
+            updateStepDisplay();
+        }
+    }
+
+    function prevStep() {
+        if (currentStep > 1) {
+            currentStep--;
+            updateStepDisplay();
+        }
+    }
+
+    function handleSubmit() {
+        if (!validateCurrentStep()) return;
+
+       
+        localStorage.setItem("studentRegistration", JSON.stringify(formData));
+
+        console.log("Form submitted:", formData);
+        alert("Registration completed successfully!");
+        window.location.href = "dashboard.html"; 
+    }
+
+    // Validation
+    function validateCurrentStep() {
+        let isValid = true;
+        let errorMessage = '';
+
+        document.querySelectorAll('.input, .select').forEach(el => {
+            el.style.borderColor = '#d4d4d8';
+        });
+
+        if (currentStep === 1) {
+            const required = ['name', 'email', 'phone', 'rollNo', 'department', 'year'];
+            required.forEach(field => {
+                const el = document.getElementById(field);
+                if (!el.value.trim()) {
+                    el.style.borderColor = '#ef4444';
+                    isValid = false;
+                }
+            });
+            if (!isValid) errorMessage = 'Please fill all Basic Info fields.';
+        } else if (currentStep === 2) {
+            if (formData.skills.length === 0) {
+                isValid = false;
+                errorMessage = 'Select at least one skill.';
+            }
+            if (formData.interests.length === 0) {
+                isValid = false;
+                errorMessage = 'Select at least one interest.';
+            }
+            const hours = document.getElementById('hoursPerWeek');
+            if (!hours.value) {
+                hours.style.borderColor = '#ef4444';
+                isValid = false;
+                errorMessage = 'Please select time commitment.';
+            }
+        } else if (currentStep === 3) {
+            if (formData.preferredActivities.length === 0) {
+                isValid = false;
+                errorMessage = 'Select at least one preferred activity.';
+            }
+            const cgpa = document.getElementById('cgpa');
+            if (cgpa.value && (parseFloat(cgpa.value) > 10 || parseFloat(cgpa.value) < 0)) {
+                cgpa.style.borderColor = '#ef4444';
+                isValid = false;
+                errorMessage = 'CGPA must be between 0 and 10.';
+            }
+        }
+
+        if (!isValid) showErrorMessage(errorMessage);
+        return isValid;
+    }
+
+    function showErrorMessage(message) {
+        const existing = document.querySelector('.error-message');
+        if (existing) existing.remove();
+
+        const div = document.createElement('div');
+        div.className = 'error-message';
+        div.style.cssText = `
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #dc2626;
+            padding: 0.75rem;
+            border-radius: 0.375rem;
+            margin-bottom: 1rem;
+            font-size: 0.875rem;
+        `;
+        div.textContent = message;
+
+        document.querySelector('.card-content').insertBefore(div, document.querySelector('.card-content').firstChild);
+
+        setTimeout(() => { if (div.parentNode) div.remove(); }, 5000);
+    }
+
+    function updateReviewContent() {
+        const review = document.getElementById('review-content');
+
+        const skillsBadges = formData.skills.map(s => `<span class="badge badge-secondary">${s}</span>`).join('');
+        const interestsBadges = formData.interests.map(i => `<span class="badge badge-secondary">${i}</span>`).join('');
+        const activitiesBadges = formData.preferredActivities.map(a => `<span class="badge badge-secondary">${a}</span>`).join('');
+
+        review.innerHTML = `
+            <div class="review-group">
+                <div class="review-group-title">BASIC INFO</div>
+                <div class="review-grid">
+                    <div class="review-item"><span class="review-label">Name:</span> ${formData.name || 'Not provided'}</div>
+                    <div class="review-item"><span class="review-label">Email:</span> ${formData.email || 'Not provided'}</div>
+                    <div class="review-item"><span class="review-label">Phone:</span> ${formData.phone || 'Not provided'}</div>
+                    <div class="review-item"><span class="review-label">Roll Number:</span> ${formData.rollNo || 'Not provided'}</div>
+                    <div class="review-item"><span class="review-label">Department:</span> ${formData.department || 'Not provided'}</div>
+                    <div class="review-item"><span class="review-label">Year:</span> ${formData.year || 'Not provided'}</div>
+                </div>
+            </div>
+
+            <div class="review-group">
+                <div class="review-group-title">SKILLS & INTERESTS</div>
+                <div class="review-grid">
+                    <div class="review-item"><span class="review-label">Skills:</span>
+                        <div class="badges-container">${skillsBadges || '<span style="color: #9ca3af;">None</span>'}</div>
+                    </div>
+                    <div class="review-item"><span class="review-label">Interests:</span>
+                        <div class="badges-container">${interestsBadges || '<span style="color: #9ca3af;">None</span>'}</div>
+                    </div>
+                    <div class="review-item"><span class="review-label">Hours/Week:</span> ${formData.hoursPerWeek || 'Not specified'}</div>
+                </div>
+            </div>
+
+            <div class="review-group">
+                <div class="review-group-title">ACADEMIC GOALS</div>
+                <div class="review-grid">
+                    <div class="review-item"><span class="review-label">CGPA:</span> ${formData.cgpa || 'Not provided'}</div>
+                    <div class="review-item"><span class="review-label">Preferred Activities:</span>
+                        <div class="badges-container">${activitiesBadges || '<span style="color: #9ca3af;">None</span>'}</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="review-group">
+                <div class="review-group-title">SOCIAL PROFILES</div>
+                <div class="review-grid">
+                    <div class="review-item"><span class="review-label">LinkedIn:</span> ${formData.linkedin || 'Not provided'}</div>
+                    <div class="review-item"><span class="review-label">GitHub:</span> ${formData.github || 'Not provided'}</div>
+                </div>
+            </div>
+        `;
+    }
+</script>
+</body>
+</html>

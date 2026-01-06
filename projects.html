@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects - Quick Matches</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #e0c3fc, #f5e6ff, #d9b3ff);
+      color: #4e2c74;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 50px auto;
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .card {
+      background: rgba(255,255,255,0.85);
+      padding: 40px;
+      border-radius: 20px;
+      width: 500px;
+      min-height: 450px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+    }
+    h2 { font-size: 24px; color: #6a11cb; margin-bottom: 20px; }
+    h3 { font-size: 20px; margin-bottom: 15px; }
+    p { font-size: 17px; margin: 8px 0; }
+    button {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      cursor: pointer;
+      margin: 6px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    button:hover { transform: scale(1.05); box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+    .yes { background: #8e44ad; color: white; }
+    .no { background: #c39bd3; color: white; }
+    .back-btn { 
+      margin-top: 15px; 
+      background: linear-gradient(90deg, #a569bd, #d2b4de); 
+      width: 100%; 
+      color: white; 
+    }
+  </style>
+</head>
+<body>
+
+  <h2 style="text-align:center; margin-top:30px;">Projects - Quick Matches</h2>
+
+  <div class="container">
+
+    <!-- Quick Match Card -->
+    <div class="card" id="quickMatchCard">
+      <h3>Suggested Project Buddy</h3>
+      <p id="match-name"></p>
+      <p id="match-skills"></p>
+      <p id="match-interests"></p>
+      <p id="match-reason" style="font-style: italic;"></p>
+
+      <button class="no" onclick="skipMatch()">❌ Skip</button>
+      <button class="yes" onclick="acceptMatch()">✅ Match</button>
+
+
+      <button class="back-btn" style="margin-top:15px;" onclick="openMyMatches()">📋 My Matches</button>
+            <button class="back-btn" onclick="goBack()">⬅ Back to Dashboard</button>
+    </div>
+
+  </div>
+
+  <script>
+    let currentIndex = 0;
+    let matches = JSON.parse(localStorage.getItem("myMatches")) || [];
+
+    // Dummy random students
+    let allUsers = [
+      { name: "Aarav", skills: "AI, ML", interests: "Robotics" },
+      { name: "Sneha", skills: "Web Dev", interests: "UI/UX" },
+      { name: "Ravi", skills: "Data Science", interests: "AI" },
+      { name: "Ishita", skills: "Python", interests: "Hackathons" },
+      { name: "Kabir", skills: "Cloud, DevOps", interests: "Startups" }
+    ];
+
+    // Get logged in user
+    let myProfile = JSON.parse(localStorage.getItem("userProfile")) || {
+      name: "Default User",
+      skills: "Not set",
+      interests: "Not set"
+    };
+
+    // Show current match
+    function showMatch() {
+      if (currentIndex >= allUsers.length) {
+        document.getElementById("quickMatchCard").querySelector("h3").textContent = "No More Matches";
+        document.getElementById("match-name").textContent = "Go to My Matches to view all accepted matches!";
+        document.getElementById("match-skills").textContent = "";
+        document.getElementById("match-interests").textContent = "";
+        document.getElementById("match-reason").textContent = "";
+        return;
+      }
+
+      let user = allUsers[currentIndex];
+      document.getElementById("match-name").textContent = "Name: " + user.name;
+      document.getElementById("match-skills").textContent = "Skills: " + user.skills;
+      document.getElementById("match-interests").textContent = "Interests: " + user.interests;
+
+      // Matching reason
+      let reason = "Suggested because of general similarity.";
+      if (user.skills.toLowerCase().includes(myProfile.skills.toLowerCase())) {
+        reason = "Match found! You both share skills in " + myProfile.skills;
+      } else if (user.interests.toLowerCase().includes(myProfile.interests.toLowerCase())) {
+        reason = "You both are interested in " + myProfile.interests;
+      }
+      document.getElementById("match-reason").textContent = reason;
+    }
+
+    function skipMatch() {
+      currentIndex++;
+      showMatch();
+    }
+
+    function acceptMatch() {
+      matches.push(allUsers[currentIndex]);
+      localStorage.setItem("myMatches", JSON.stringify(matches));
+      currentIndex++;
+      showMatch();
+    }
+
+    function goBack() {
+      window.location.href = "dashboard.html";
+    }
+
+    function openMyMatches() {
+      window.location.href = "myMatches.html";
+    }
+
+    // Initialize
+    showMatch();
+  </script>
+</body>
+</html>

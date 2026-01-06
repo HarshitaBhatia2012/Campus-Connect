@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Matches</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #f5e6ff, #d9b3ff, #e0c3fc);
+      color: #4e2c74;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding-top: 50px;
+    }
+    .container {
+      max-width: 600px;
+      width: 100%;
+      background: rgba(255,255,255,0.85);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+    h2 { font-size: 26px; color: #6a11cb; margin-bottom: 20px; text-align: center;}
+    ul { list-style: none; padding: 0; }
+    li { font-size: 18px; margin: 10px 0; padding: 10px; background: rgba(142,68,173,0.15); border-radius: 10px; }
+    .back-btn {
+      margin-top: 20px;
+      background: linear-gradient(90deg, #a569bd, #d2b4de);
+      width: 100%;
+      color: white;
+      padding: 12px;
+      font-size: 16px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+    .back-btn:hover { opacity:0.9; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>My Accepted Matches</h2>
+    <ul id="myMatchesList"></ul>
+    <button class="back-btn" onclick="goBack()">⬅ Back to Projects</button>
+  </div>
+
+  <script>
+    let matches = JSON.parse(localStorage.getItem("myMatches")) || [];
+    let list = document.getElementById("myMatchesList");
+    list.innerHTML = "";
+
+    if(matches.length === 0){
+      let li = document.createElement("li");
+      li.textContent = "No matches yet. Go to Projects → Quick Matches to add some!";
+      list.appendChild(li);
+    } else {
+      matches.forEach(user => {
+        let li = document.createElement("li");
+        li.textContent = user.name + " (" + user.skills + " | " + user.interests + ")";
+        list.appendChild(li);
+      });
+    }
+
+    function goBack(){
+      window.location.href = "projects.html";
+    }
+  </script>
+</body>
+</html>

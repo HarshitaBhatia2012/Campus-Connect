@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Solutions Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      background: #f7f4fb;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 240px;
+      background: linear-gradient(180deg, #6a11cb, #8e44ad, #9b59b6);
+      color: white;
+      height: 100vh;
+      padding: 20px;
+      transition: width 0.3s ease;
+      overflow: hidden;
+      box-shadow: 2px 0 10px rgba(0,0,0,0.2);
+    }
+    .sidebar.collapsed {
+      width: 70px;
+    }
+    .sidebar h2 {
+      font-size: 22px;
+      margin-bottom: 20px;
+    }
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+    }
+    .sidebar ul li {
+      margin: 18px 0;
+      cursor: pointer;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.2s ease;
+      white-space: nowrap;
+      
+    }
+    a{
+      text-decoration: none;
+      color: white;
+    }
+    .sidebar ul li:hover {
+      transform: translateX(5px);
+    }
+    .sidebar.collapsed ul li span {
+      display: none;
+    }
+    .toggle-btn {
+      font-size: 26px;
+      cursor: pointer;
+      margin-bottom: 20px;
+      background: none;
+      border: none;
+      color: white;
+    }
+
+    /* Main */
+    .main {
+      flex: 1;
+      padding: 20px;
+    }
+    .header {
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      color: #4e2c74;
+    }
+
+    /* Cards Container (Vertical stack) */
+    .cards {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    /* Card */
+    .card {
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      padding: 45px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 20px;
+      color: #333;
+    }
+    .card p {
+      margin: 5px 0;
+      color: #555;
+    }
+    .card button {
+      margin-top: 15px;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #8e44ad, #6a11cb);
+      color: white;
+      cursor: pointer;
+      font-size: 14px;
+      transition: transform 0.2s ease;
+    }
+    .card button:hover {
+      transform: scale(1.05);
+    }
+
+    /* Sub-cards inside AI & Upcoming */
+    .sub-cards {
+      display: flex;
+      gap: 15px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    .sub-card {
+      flex: 1;
+      min-width: 120px;
+      background: #f3e9ff;
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.1);
+    }
+    /* Collapsed sidebar fixes */
+.sidebar.collapsed h2 {
+  display: none;
+}
+.sidebar.collapsed ul li {
+  justify-content: center;
+}
+.toggle-btn {
+  display: block;
+  margin-bottom: 20px;
+}
+.sidebar.collapsed .toggle-btn {
+  margin: 0 0 20px 0; /* keep it aligned to the left */
+  text-align: center;
+}
+.sidebar.collapsed ul li span,
+.sidebar.collapsed ul li a {
+  display: none;
+}
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <button class="toggle-btn" onclick="toggleSidebar()">☰</button>
+    <h2>Menu</h2>
+    <ul class="ul">
+      <li>🏠 <span>Dashboard</span></li>
+      <li>🎉 <span>Clubs</span></li>
+      <li>🗳 <a href="projects.html">Projects</a></li>
+      <li>👨‍🏫 <span>Faculty</span></li>
+      <li>⚙ <span>Settings</span></li>
+
+      <li onclick="logout()">🚪 <span>Logout</span></li>
+    </ul>
+  </div>
+
+  <!-- Main -->
+  <div class="main">
+    <div class="header" id="welcomeMsg">Welcome, User!</div>
+
+    <div class="cards">
+      <!-- Profile -->
+      <div class="card">
+        <h3>Profile</h3>
+        <p id="profile-skills">Skills: -</p>
+        <p id="profile-interests">Interests: -</p>
+        <button onclick="goToProfile()">View Full Profile</button>
+      </div>
+
+      <!-- AI Recommendation -->
+      <div class="card">
+        <h3>AI Recommendations</h3>
+        <p id="ai-main">Loading recommendations...</p>
+        <div class="sub-cards" id="ai-subcards"></div>
+      </div>
+
+      <!-- Upcoming -->
+      <div class="card">
+        <h3>Upcoming Events!!</h3>
+        <div class="sub-cards">
+          <div class="sub-card">Hackathon</div>
+          <div class="sub-card">Workshop</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Sidebar toggle
+    function toggleSidebar() {
+      document.getElementById("sidebar").classList.toggle("collapsed");
+    }
+
+    // Generate AI Recommendations based on profile
+    function generateRecommendations(profile) {
+    // normalize to lowercase arrays
+    const skills = Array.isArray(profile.skills)
+      ? profile.skills.map(s => String(s).toLowerCase())
+      : String(profile.skills || '').toLowerCase().split(/,\s*/);
+
+    const interests = Array.isArray(profile.interests)
+      ? profile.interests.map(i => String(i).toLowerCase())
+      : String(profile.interests || '').toLowerCase().split(/,\s*/);
+
+    const hasSkill = kw => skills.some(s => s.includes(kw));
+    const hasInterest = kw => interests.some(i => i.includes(kw));
+
+    let mainText = "Explore new opportunities!";
+    let subcards = [];
+
+    if (hasSkill("ai") || hasSkill("machine learning")) {
+      mainText = "AI & Machine Learning are great matches for your skills!";
+      subcards.push("Deep Learning Specialization", "Data Science Path");
+    } else if (hasSkill("web development") || hasSkill("frontend")) { // note lowercase
+      mainText = "Web Development opportunities are waiting for you!";
+      subcards.push("React.js Advanced", "UI/UX Design");
+    } else if (hasInterest("robotics")) {
+      mainText = "Robotics & AI could be your strong field!";
+      subcards.push("Embedded Systems", "AI for Robotics");
+    } else {
+      mainText = "Suggested Learning Paths based on your profile:";
+      subcards.push("Explore Trending Tech Fields", "Find Your Niche");
+    }
+
+    document.getElementById("ai-main").textContent = mainText;
+
+    const subcardsContainer = document.getElementById("ai-subcards");
+    subcardsContainer.innerHTML = "";
+    subcards.forEach(item => {
+      const div = document.createElement("div");
+      div.className = "sub-card";
+      div.textContent = item;
+      subcardsContainer.appendChild(div);
+    });
+  }
+
+  // Load profile from localStorage (studentRegistration)
+  function loadProfile() {
+    const profile = JSON.parse(localStorage.getItem("studentRegistration") || "null") || {
+      name: "Default User",
+      email: "user@example.com",
+      skills: [],
+      interests: []
+    };
+
+    document.getElementById("welcomeMsg").textContent = "Welcome, " + (profile.name || "User") + "!";
+    document.getElementById("profile-skills").textContent =
+      "Skills: " + (Array.isArray(profile.skills) ? profile.skills.join(", ") : (profile.skills || "Not set"));
+    document.getElementById("profile-interests").textContent =
+      "Interests: " + (Array.isArray(profile.interests) ? profile.interests.join(", ") : (profile.interests || "Not set"));
+
+    window.profileData = profile; // keep if you use elsewhere
+    generateRecommendations(profile);
+  }
+
+
+    // Redirect to full profile page
+    function goToProfile() {
+      window.location.href = "profile.html";
+    }
+
+    // Logout function
+    function logout() {
+      if (confirm("Are you sure you want to logout?")) {
+        localStorage.removeItem("userProfile");
+        window.location.href = "index.html";
+      }
+    }
+
+    // Run on load
+    loadProfile();
+  </script>
+</body>
+</html>

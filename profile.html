@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Full Profile</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #6a11cb, #8e44ad, #9b59b6);
+      color: white;
+    }
+    .profile-box {
+      background: rgba(255,255,255,0.1);
+      padding: 30px;
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      width: 400px;
+      text-align: left;
+      animation: fadeIn 1s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    p {
+      margin: 8px 0;
+      font-size: 16px;
+    }
+    button {
+      margin-top: 20px;
+      padding: 12px;
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #8e44ad, #6a11cb);
+      color: white;
+      cursor: pointer;
+      font-size: 16px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+  <div class="profile-box">
+    <h2>Full Profile</h2>
+    <p id="full-name"></p>
+    <p id="full-email"></p>
+    <p id="full-skills"></p>
+    <p id="full-interests"></p>
+    <button onclick="goBack()">⬅ Back to Dashboard</button>
+  </div>
+
+  <script>
+    function loadFullProfile() {
+      let profile = JSON.parse(localStorage.getItem("studentRegistration")) || {
+        name: "Default User",
+        email: "user@example.com",
+        skills: "Not set",
+        interests: "Not set"
+      };
+
+      document.getElementById("full-name").textContent = "Name: " + profile.name;
+      document.getElementById("full-email").textContent = "Email: " + profile.email;
+      document.getElementById("full-skills").textContent = "Skills: " + profile.skills;
+      document.getElementById("full-interests").textContent = "Interests: " + profile.interests;
+    }
+
+    function goBack() {
+      window.location.href = "dashboard.html";
+    }
+
+    loadFullProfile();
+  </script>
+</body>
+</html>
